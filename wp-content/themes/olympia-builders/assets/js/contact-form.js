@@ -19,6 +19,8 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
     var data = new URLSearchParams(new FormData(form));
     data.set('_page', location.pathname);
+    // How long the visitor has been on the page, in milliseconds (robots are much faster than people).
+    if (window.performance && performance.now) data.set('_t', String(Math.round(performance.now())));
     if (button) { button.disabled = true; button.value = 'Sending...'; }
     say('wait', 'Sending your inquiry...');
     // Give up after 25 seconds, so the visitor is never left waiting without an answer.
